@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-015631-9824-ArcherLaudoneEventualFixedAvoiderCounts",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each pattern $\\sigma\\in\\{213,132\\}$ and each positive integer $k$, there exist nonnegative integers $N$ and $C$ such that $f_n^k(\\sigma)=C$ for every $n\\ge N$.\n\nThe conjecture also gives the following exact values for every $n\\ge 8$ and every $1\\le k\\le 14$.\n\n$$\n\\begin{array}{c|rrrrrrr}\nk & 1 & 2 & 3 & 4 & 5 & 6 & 7 \\\\\n\\hline\nf_n^k(213) & 2 & 4 & 7 & 9 & 2 & 9 & 8 \\\\\nf_n^k(132) & 2 & 3 & 6 & 7 & 2 & 7 & 8\n\\end{array}\n$$\n\n$$\n\\begin{array}{c|rrrrrrr}\nk & 8 & 9 & 10 & 11 & 12 & 13 & 14 \\\\\n\\hline\nf_n^k(213) & 9 & 8 & 7 & 2 & 16 & 2 & 10 \\\\\nf_n^k(132) & 7 & 7 & 5 & 2 & 13 & 2 & 9\n\\end{array}\n$$",
+          "title": "Archer–Laudone Conjecture 5.7 on eventual constancy of fixed-avoider counts",
+          "value": "The conjecture asks whether the number of fixed avoiders of either pattern stabilizes as the permutation size grows with the iteration count held fixed. It also predicts exact counts from size eight onward for the first fourteen iterates."
+        },
+        "zh": {
+          "statement": "对每个模式 $\\sigma\\in\\{213,132\\}$ 和每个正整数 $k$，存在非负整数 $N$ 和 $C$，使得对所有 $n\\ge N$ 都有 $f_n^k(\\sigma)=C$。\n\n猜想还给出了对所有 $n\\ge 8$ 和 $1\\le k\\le 14$ 成立的以下精确数值。\n\n$$\n\\begin{array}{c|rrrrrrr}\nk & 1 & 2 & 3 & 4 & 5 & 6 & 7 \\\\\n\\hline\nf_n^k(213) & 2 & 4 & 7 & 9 & 2 & 9 & 8 \\\\\nf_n^k(132) & 2 & 3 & 6 & 7 & 2 & 7 & 8\n\\end{array}\n$$\n\n$$\n\\begin{array}{c|rrrrrrr}\nk & 8 & 9 & 10 & 11 & 12 & 13 & 14 \\\\\n\\hline\nf_n^k(213) & 9 & 8 & 7 & 2 & 16 & 2 & 10 \\\\\nf_n^k(132) & 7 & 7 & 5 & 2 & 13 & 2 & 9\n\\end{array}\n$$",
+          "title": "Archer–Laudone 关于固定避模式排列计数最终恒定的猜想 5.7",
+          "value": "该猜想问，在迭代次数固定时，两种模式各自的固定规避排列数是否随排列长度增长而稳定。作者还预测了前十四个迭代次数下、从长度八起的精确计数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Kassie Archer",
+          "Robert P. Laudone"
+        ],
+        "locator": "Section 5, page 19, Conjecture 5.7 and the accompanying table",
+        "path": "README.md",
+        "prior_credit": "Kassie Archer and Robert P. Laudone proposed the eventual constancy and the tabulated values. Theorems 5.1 and 5.5 in their paper establish the cases for the first and second iterates, respectively.",
+        "revision": "257734d8322087287d813badc68e35279a5b9d55",
+        "sha256": "6ef010ae685c8a6b0693784499926bb137cb78fcbad7dd4845d44f29486375c6"
+      },
+      "state": "preparing",
+      "target_digest": "28e65e42c0e80576a3cf8469daf06e08ed124aae8c339354ae92acff43689869"
+    }
+  }
 }
