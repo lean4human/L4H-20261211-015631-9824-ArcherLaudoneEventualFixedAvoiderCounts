@@ -24,6 +24,30 @@
           "value": "该猜想问，在迭代次数固定时，两种模式各自的固定规避排列数是否随排列长度增长而稳定。作者还预测了前十四个迭代次数下、从长度八起的精确计数。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty list represents size zero and the identity example exists at every size. The table includes size eight and iteration counts one and fourteen, with both list accesses in bounds.",
+        "correspondence": {
+          "conclusion": "The first conjunct gives an eventual constant separately for each pattern and iteration count. The second conjunct gives both exact counts across the range of the source table.",
+          "correspondence": "The sorted cycle maxima and bounded successor walks produce the paper’s bijection. The list permutation guard, avoidance test and iterate equality recover the counted set. Each table column is read at its header minus one.",
+          "definitions": "Section 2 defines one-line avoidance and the fundamental bijection. Section 5 defines fixed avoiders by return after the specified iterate. The target follows these definitions with finite lists, strict triple comparisons and set cardinality.",
+          "hypotheses": "The constancy clause requires a positive iteration count for each of the two patterns. The table clause quantifies all iteration counts from one through fourteen and all sizes at least eight.",
+          "reviewer": "site-review-_SLqRJlU0B9YjgPZGgBBEwE1fTh1ylEl7B1QZW6hdb4",
+          "scope": "The frozen proposition covers the whole numbered conjecture and its accompanying predictions. Conjecture 5.6 and Question 5.8 make separate claims with different patterns or quantifiers.",
+          "source_statement": "Archer and Laudone’s Conjecture 5.7 on page 19 of the first arXiv version asserts eventual constancy in size for the patterns two-one-three and one-three-two at every positive iteration count and supplies a table of exact predictions."
+        },
+        "dependencies": "The formal input imports Mathlib and defines its counting predicate and operator internally. The paper’s first- and second-iterate results support partial cases. The Trureturing third-iterate result for Conjecture 5.6 addresses other patterns.",
+        "domains": "Sizes, positive iteration counts, thresholds and counts are natural numbers. One-line lists contain exactly the values one through their size, and the patterns specialize to the two strict order types.",
+        "evidence": {
+          "audit_sha256": "2203ec0901b50e8e7fd52b5f72dddea9aee0c71a3e31ecc480335b2c1b683a11",
+          "owner_pull_request": 1,
+          "proposal_sha256": "91960a2fd87f10e0d034ed833d7ecf2f6a0aba318ebd40304827d80618b9e5f2"
+        },
+        "nonvacuity": "There are arbitrarily large sizes past any threshold. The identity permutation is a fixed avoider of either pattern at every size, and the table constrains both such counts at every qualifying size.",
+        "preparer": "site-publication-257734d8322087287d813badc68e35279a5b9d55",
+        "reviewer": "site-review-_SLqRJlU0B9YjgPZGgBBEwE1fTh1ylEl7B1QZW6hdb4",
+        "source_sha256": "6ef010ae685c8a6b0693784499926bb137cb78fcbad7dd4845d44f29486375c6",
+        "target_digest": "28e65e42c0e80576a3cf8469daf06e08ed124aae8c339354ae92acff43689869"
+      },
       "source": {
         "authors": [
           "Kassie Archer",
@@ -35,7 +59,7 @@
         "revision": "257734d8322087287d813badc68e35279a5b9d55",
         "sha256": "6ef010ae685c8a6b0693784499926bb137cb78fcbad7dd4845d44f29486375c6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "28e65e42c0e80576a3cf8469daf06e08ed124aae8c339354ae92acff43689869"
     }
   }
