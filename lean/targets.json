@@ -24,6 +24,30 @@
           "value": "该猜想问，在迭代次数固定时，两种模式各自的固定规避排列数是否随排列长度增长而稳定。作者还预测了前十四个迭代次数下、从长度八起的精确计数。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty list represents size zero and the identity example exists at every size. The table includes size eight and iteration counts one and fourteen, with both list accesses in bounds.",
+        "correspondence": {
+          "conclusion": "The first conjunct gives an eventual constant separately for each pattern and iteration count. The second conjunct gives both exact counts across the range of the source table.",
+          "correspondence": "The cycle construction starts at each candidate leader and follows one permutation step at each recursion stage. The valid leaders are the cycle maxima in increasing order. The list guard, avoidance test and return after the prescribed number of applications give the counted set. Each table column is read at its header minus one.",
+          "definitions": "Section 2 defines one-line avoidance and the fundamental bijection. Section 5 defines fixed avoiders by return after the specified iterate. The target follows these definitions with finite lists, strict triple comparisons and set cardinality.",
+          "hypotheses": "The constancy clause requires a positive iteration count for each of the two patterns. The table clause quantifies all iteration counts from one through fourteen and all sizes at least eight.",
+          "reviewer": "site-review-Q-oX8yLzjaDIGYAypBoLMoH4JnfHgzwJnMDHtsOEKN0",
+          "scope": "The frozen proposition covers the whole numbered conjecture and its accompanying predictions. Conjecture 5.6 and Question 5.8 make separate claims with different patterns or quantifiers.",
+          "source_statement": "Archer and Laudone’s Conjecture 5.7 on page 19 of the first arXiv version asserts eventual constancy in size for the patterns two-one-three and one-three-two at every positive iteration count and supplies a table of exact predictions."
+        },
+        "dependencies": "Mathlib supplies list and set operations. The Lean target defines its own cycle map and counting predicate. The paper’s first- and second-iterate theorems establish the first two columns and their eventual-constancy cases.",
+        "domains": "Sizes, positive iteration counts, thresholds and counts are natural numbers. One-line lists contain exactly the values one through their size, and the patterns specialize to the two strict order types.",
+        "evidence": {
+          "audit_sha256": "4493c02d528d57982453a42cb1224e9041d3117d8ad788f18135aa637efc587f",
+          "owner_pull_request": 2,
+          "proposal_sha256": "67c0db9082da22347ab0921e1ad5aa31cf3918ce7caf93c881f19860165c0234"
+        },
+        "nonvacuity": "There are arbitrarily large sizes past any threshold. The identity permutation is a fixed avoider of either pattern at every size, and the table constrains both such counts at every qualifying size.",
+        "preparer": "site-publication-18b244aa126cfd50b6747b7c0911802ad82dd6ce",
+        "reviewer": "site-review-Q-oX8yLzjaDIGYAypBoLMoH4JnfHgzwJnMDHtsOEKN0",
+        "source_sha256": "95050838b9eb22e2a89118f2f67557ca4bffcc22dde49fd1920341fd101252ce",
+        "target_digest": "f8d19b5a5680318d57dc14eee2e3caefd6780bda6986e43089dca7341945e406"
+      },
       "source": {
         "authors": [
           "Kassie Archer",
@@ -35,7 +59,7 @@
         "revision": "18b244aa126cfd50b6747b7c0911802ad82dd6ce",
         "sha256": "95050838b9eb22e2a89118f2f67557ca4bffcc22dde49fd1920341fd101252ce"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f8d19b5a5680318d57dc14eee2e3caefd6780bda6986e43089dca7341945e406"
     }
   }
