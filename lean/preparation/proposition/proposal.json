@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a nonnegative integer $n$, let $S_n$ be the set of permutations of $\\{1,\\ldots,n\\}$. In one-line notation, $\\pi=\\pi_1\\cdots\\pi_n$ with $\\pi_i=\\pi(i)$.",
+      "id": "permutation-domain",
+      "lean_fragment": "p : List ℕ | p.Perm (List.range' 1 n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A permutation avoids the pattern $\\sigma=\\sigma_1\\sigma_2\\sigma_3$ if there are no indices $1\\le i_1<i_2<i_3\\le n$ such that $\\pi_{i_r}<\\pi_{i_s}$ if and only if $\\sigma_r<\\sigma_s$ for all $r,s\\in\\{1,2,3\\}$.",
+      "id": "triple-avoidance",
+      "lean_fragment": "  let pattern213 : ℕ → ℕ → ℕ → Prop := fun a b c => b < a ∧ a < c\n  let pattern132 : ℕ → ℕ → ℕ → Prop := fun a b c => a < c ∧ c < b\n  let fixedAvoiderCount : (ℕ → ℕ → ℕ → Prop) → ℕ → ℕ → ℕ := fun containsTriple k n =>\n    ({p : List ℕ | p.Perm (List.range' 1 n) ∧\n      (¬ ∃ i j l : ℕ, i < j ∧ j < l ∧ l < n ∧\n        containsTriple (p.getD i 0) (p.getD j 0) (p.getD l 0)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The fundamental bijection $\\theta:S_n\\to S_n$ starts each disjoint cycle of $\\pi$ at its largest element, orders the cycles by increasing largest element, and concatenates them to obtain the one-line notation of $\\theta(\\pi)$.",
+      "id": "fundamental-bijection",
+      "lean_fragment": "  let theta : List ℕ → List ℕ := fun p =>\n    let permutationStep : ℕ → ℕ := fun a => p.getD (a - 1) 0\n    let cycleEntries : ℕ → List ℕ := fun m =>\n      let successors := (List.range (p.length - 1)).map (fun i =>\n        Nat.rec (motive := fun _ => ℕ) m (fun _ a => permutationStep a) (i + 1))\n      m :: successors.takeWhile (fun a => decide (a ≠ m))\n    let maxima := (List.range' 1 p.length).filter (fun m =>\n      (cycleEntries m).all (fun a => decide (a ≤ m)))\n    maxima.flatMap cycleEntries",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The count $f_n^k(\\sigma)$ is the number of $\\pi\\in S_n$ that avoid $\\sigma$ in one-line notation and satisfy $\\theta^k(\\pi)=\\pi$, where $\\theta^k$ is the composition of $k$ copies of $\\theta$.",
+      "id": "fixed-avoider-count",
+      "lean_fragment": "  let fixedAvoiderCount : (ℕ → ℕ → ℕ → Prop) → ℕ → ℕ → ℕ := fun containsTriple k n =>\n    ({p : List ℕ | p.Perm (List.range' 1 n) ∧\n      (¬ ∃ i j l : ℕ, i < j ∧ j < l ∧ l < n ∧\n        containsTriple (p.getD i 0) (p.getD j 0) (p.getD l 0)) ∧\n      Nat.rec (motive := fun _ => List ℕ) p (fun _ q => theta q) k = p} : Set (List ℕ)).ncard",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each pattern $\\sigma\\in\\{213,132\\}$ and each positive integer $k$, there exist nonnegative integers $N$ and $C$ such that $f_n^k(\\sigma)=C$ for every $n\\ge N$.",
+      "id": "eventual-constancy",
+      "lean_fragment": "  let eventuallyConstant : (ℕ → ℕ → ℕ → Prop) → ℕ → Prop := fun containsTriple k =>\n    ∃ threshold stabilizedCount : ℕ, ∀ n : ℕ, threshold ≤ n →\n      fixedAvoiderCount containsTriple k n = stabilizedCount\n  let values213 : List ℕ := [2, 4, 7, 9, 2, 9, 8, 9, 8, 7, 2, 16, 2, 10]\n  let values132 : List ℕ := [2, 3, 6, 7, 2, 7, 8, 7, 7, 5, 2, 13, 2, 9]\n  (∀ k : ℕ, 1 ≤ k → eventuallyConstant pattern213 k ∧ eventuallyConstant pattern132 k) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture also gives the following exact values for every $n\\ge 8$ and every $1\\le k\\le 14$.",
+      "id": "table-range",
+      "lean_fragment": "  (∀ k n : ℕ, 1 ≤ k → k ≤ 14 → 8 ≤ n →\n    fixedAvoiderCount pattern213 k n = values213.getD (k - 1) 0 ∧\n    fixedAvoiderCount pattern132 k n = values132.getD (k - 1) 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\begin{array}{c|rrrrrrr}\nk & 1 & 2 & 3 & 4 & 5 & 6 & 7 \\\\\n\\hline\nf_n^k(213) & 2 & 4 & 7 & 9 & 2 & 9 & 8 \\\\\nf_n^k(132) & 2 & 3 & 6 & 7 & 2 & 7 & 8\n\\end{array}\n$$",
+      "id": "table-columns-one-to-seven",
+      "lean_fragment": "  let values213 : List ℕ := [2, 4, 7, 9, 2, 9, 8, 9, 8, 7, 2, 16, 2, 10]\n  let values132 : List ℕ := [2, 3, 6, 7, 2, 7, 8, 7, 7, 5, 2, 13, 2, 9]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\begin{array}{c|rrrrrrr}\nk & 8 & 9 & 10 & 11 & 12 & 13 & 14 \\\\\n\\hline\nf_n^k(213) & 9 & 8 & 7 & 2 & 16 & 2 & 10 \\\\\nf_n^k(132) & 7 & 7 & 5 & 2 & 13 & 2 & 9\n\\end{array}\n$$",
+      "id": "table-columns-eight-to-fourteen",
+      "lean_fragment": "  let values213 : List ℕ := [2, 4, 7, 9, 2, 9, 8, 9, 8, 7, 2, 16, 2, 10]\n  let values132 : List ℕ := [2, 3, 6, 7, 2, 7, 8, 7, 7, 5, 2, 13, 2, 9]",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-18b244aa126cfd50b6747b7c0911802ad82dd6ce",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition counts permutations in one-line notation that avoid the chosen pattern and return to themselves after the specified number of applications. It records eventual constancy for each pattern and positive iteration count and includes all twenty-eight predictions in the table.",
+      "credit": "Kassie Archer and Robert P. Laudone proposed Conjecture Five dot Seven and its table in their 2024 preprint. Their Theorems Five dot One and Five dot Five establish the two patterns’ counts for the first and second iterates, respectively, at every size from five onward.",
+      "motivation": "For every positive number of applications of the fundamental bijection, Archer and Laudone ask whether the two pattern-specific counts of fixed avoiders each stabilize as the permutation size grows. They predict both counts at every size from eight onward for the first fourteen iteration counts.",
+      "statement": "For each pattern $\\sigma\\in\\{213,132\\}$ and each positive integer $k$, there exist nonnegative integers $N$ and $C$ such that $f_n^k(\\sigma)=C$ for every $n\\ge N$.\n\nThe conjecture also gives the following exact values for every $n\\ge 8$ and every $1\\le k\\le 14$.\n\n$$\n\\begin{array}{c|rrrrrrr}\nk & 1 & 2 & 3 & 4 & 5 & 6 & 7 \\\\\n\\hline\nf_n^k(213) & 2 & 4 & 7 & 9 & 2 & 9 & 8 \\\\\nf_n^k(132) & 2 & 3 & 6 & 7 & 2 & 7 & 8\n\\end{array}\n$$\n\n$$\n\\begin{array}{c|rrrrrrr}\nk & 8 & 9 & 10 & 11 & 12 & 13 & 14 \\\\\n\\hline\nf_n^k(213) & 9 & 8 & 7 & 2 & 16 & 2 & 10 \\\\\nf_n^k(132) & 7 & 7 & 5 & 2 & 13 & 2 & 9\n\\end{array}\n$$",
+      "title": "Archer–Laudone Conjecture 5.7 on eventual constancy of fixed-avoider counts"
+    },
+    "zh": {
+      "contribution": "Lean 命题以一行记法的排列为计数对象，要求排列规避指定模式并在给定次数的迭代后回到自身。它保留每种模式和每个正迭代次数的最终恒定性，以及附表的全部二十八个数值。",
+      "credit": "Kassie Archer 与 Robert P. Laudone 在二〇二四年的预印本中提出第五节第七条猜想及其附表。同文第五节第一条和第五条定理分别给出了在长度至少为五时，两种模式在第一及第二次迭代下的固定规避排列数。",
+      "motivation": "固定基本双射的任意正迭代次数后，作者询问两种指定模式各自的固定规避排列数是否随长度增长而稳定，并预测了前十四个迭代次数下从长度八起的精确计数。",
+      "statement": "对每个模式 $\\sigma\\in\\{213,132\\}$ 和每个正整数 $k$，存在非负整数 $N$ 和 $C$，使得对所有 $n\\ge N$ 都有 $f_n^k(\\sigma)=C$。\n\n猜想还给出了对所有 $n\\ge 8$ 和 $1\\le k\\le 14$ 成立的以下精确数值。\n\n$$\n\\begin{array}{c|rrrrrrr}\nk & 1 & 2 & 3 & 4 & 5 & 6 & 7 \\\\\n\\hline\nf_n^k(213) & 2 & 4 & 7 & 9 & 2 & 9 & 8 \\\\\nf_n^k(132) & 2 & 3 & 6 & 7 & 2 & 7 & 8\n\\end{array}\n$$\n\n$$\n\\begin{array}{c|rrrrrrr}\nk & 8 & 9 & 10 & 11 & 12 & 13 & 14 \\\\\n\\hline\nf_n^k(213) & 9 & 8 & 7 & 2 & 16 & 2 & 10 \\\\\nf_n^k(132) & 7 & 7 & 5 & 2 & 13 & 2 & 9\n\\end{array}\n$$",
+      "title": "Archer–Laudone 关于固定避模式排列计数最终恒定的猜想 5.7"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-015631-9824-ArcherLaudoneEventualFixedAvoiderCounts",
+  "review_scope": {
+    "boundary_cases": "The empty list represents size zero and the identity example exists at every size. The table includes size eight and iteration counts one and fourteen, with both list accesses in bounds.",
+    "correspondence": {
+      "conclusion": "The first conjunct gives an eventual constant separately for each pattern and iteration count. The second conjunct gives both exact counts across the range of the source table.",
+      "correspondence": "The cycle construction starts at each candidate leader and follows one permutation step at each recursion stage. The valid leaders are the cycle maxima in increasing order. The list guard, avoidance test and return after the prescribed number of applications give the counted set. Each table column is read at its header minus one.",
+      "definitions": "Section 2 defines one-line avoidance and the fundamental bijection. Section 5 defines fixed avoiders by return after the specified iterate. The target follows these definitions with finite lists, strict triple comparisons and set cardinality.",
+      "hypotheses": "The constancy clause requires a positive iteration count for each of the two patterns. The table clause quantifies all iteration counts from one through fourteen and all sizes at least eight.",
+      "reviewer": "site-review-Q-oX8yLzjaDIGYAypBoLMoH4JnfHgzwJnMDHtsOEKN0",
+      "scope": "The frozen proposition covers the whole numbered conjecture and its accompanying predictions. Conjecture 5.6 and Question 5.8 make separate claims with different patterns or quantifiers.",
+      "source_statement": "Archer and Laudone’s Conjecture 5.7 on page 19 of the first arXiv version asserts eventual constancy in size for the patterns two-one-three and one-three-two at every positive iteration count and supplies a table of exact predictions."
+    },
+    "dependencies": "Mathlib supplies list and set operations. The Lean target defines its own cycle map and counting predicate. The paper’s first- and second-iterate theorems establish the first two columns and their eventual-constancy cases.",
+    "domains": "Sizes, positive iteration counts, thresholds and counts are natural numbers. One-line lists contain exactly the values one through their size, and the patterns specialize to the two strict order types.",
+    "nonvacuity": "There are arbitrarily large sizes past any threshold. The identity permutation is a fixed avoider of either pattern at every size, and the table constrains both such counts at every qualifying size.",
+    "preparer": "site-publication-18b244aa126cfd50b6747b7c0911802ad82dd6ce",
+    "reviewer": "site-review-Q-oX8yLzjaDIGYAypBoLMoH4JnfHgzwJnMDHtsOEKN0",
+    "source_sha256": "95050838b9eb22e2a89118f2f67557ca4bffcc22dde49fd1920341fd101252ce",
+    "target_digest": "f8d19b5a5680318d57dc14eee2e3caefd6780bda6986e43089dca7341945e406"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Kassie Archer",
+      "Robert P. Laudone"
+    ],
+    "locator": "Section 5, page 19, Conjecture 5.7 and the accompanying table",
+    "path": "README.md",
+    "prior_credit": "Kassie Archer and Robert P. Laudone proposed the eventual constancy and the tabulated values. Theorems 5.1 and 5.5 in their paper establish the cases for the first and second iterates, respectively.",
+    "revision": "18b244aa126cfd50b6747b7c0911802ad82dd6ce",
+    "sha256": "95050838b9eb22e2a89118f2f67557ca4bffcc22dde49fd1920341fd101252ce"
+  },
+  "source_digest": "95050838b9eb22e2a89118f2f67557ca4bffcc22dde49fd1920341fd101252ce",
+  "sources": {
+    "README.md": {
+      "sha256": "95050838b9eb22e2a89118f2f67557ca4bffcc22dde49fd1920341fd101252ce"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let theta : List ℕ → List ℕ := fun p =>\n    let permutationStep : ℕ → ℕ := fun a => p.getD (a - 1) 0\n    let cycleEntries : ℕ → List ℕ := fun m =>\n      let successors := (List.range (p.length - 1)).map (fun i =>\n        Nat.rec (motive := fun _ => ℕ) m (fun _ a => permutationStep a) (i + 1))\n      m :: successors.takeWhile (fun a => decide (a ≠ m))\n    let maxima := (List.range' 1 p.length).filter (fun m =>\n      (cycleEntries m).all (fun a => decide (a ≤ m)))\n    maxima.flatMap cycleEntries\n  let pattern213 : ℕ → ℕ → ℕ → Prop := fun a b c => b < a ∧ a < c\n  let pattern132 : ℕ → ℕ → ℕ → Prop := fun a b c => a < c ∧ c < b\n  let fixedAvoiderCount : (ℕ → ℕ → ℕ → Prop) → ℕ → ℕ → ℕ := fun containsTriple k n =>\n    ({p : List ℕ | p.Perm (List.range' 1 n) ∧\n      (¬ ∃ i j l : ℕ, i < j ∧ j < l ∧ l < n ∧\n        containsTriple (p.getD i 0) (p.getD j 0) (p.getD l 0)) ∧\n      Nat.rec (motive := fun _ => List ℕ) p (fun _ q => theta q) k = p} : Set (List ℕ)).ncard\n  let eventuallyConstant : (ℕ → ℕ → ℕ → Prop) → ℕ → Prop := fun containsTriple k =>\n    ∃ threshold stabilizedCount : ℕ, ∀ n : ℕ, threshold ≤ n →\n      fixedAvoiderCount containsTriple k n = stabilizedCount\n  let values213 : List ℕ := [2, 4, 7, 9, 2, 9, 8, 9, 8, 7, 2, 16, 2, 10]\n  let values132 : List ℕ := [2, 3, 6, 7, 2, 7, 8, 7, 7, 5, 2, 13, 2, 9]\n  (∀ k : ℕ, 1 ≤ k → eventuallyConstant pattern213 k ∧ eventuallyConstant pattern132 k) ∧\n  (∀ k n : ℕ, 1 ≤ k → k ≤ 14 → 8 ≤ n →\n    fixedAvoiderCount pattern213 k n = values213.getD (k - 1) 0 ∧\n    fixedAvoiderCount pattern132 k n = values132.getD (k - 1) 0)\n",
+    "state": "preparing",
+    "target_digest": "f8d19b5a5680318d57dc14eee2e3caefd6780bda6986e43089dca7341945e406"
+  },
+  "target_id": "proposition"
+}
