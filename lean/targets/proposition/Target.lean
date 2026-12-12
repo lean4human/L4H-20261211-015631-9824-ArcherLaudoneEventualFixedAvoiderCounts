@@ -5,7 +5,7 @@ def wishpool_target_prop : Prop :=
     let permutationStep : ℕ → ℕ := fun a => p.getD (a - 1) 0
     let cycleEntries : ℕ → List ℕ := fun m =>
       let successors := (List.range (p.length - 1)).map (fun i =>
-        Function.iterate permutationStep (i + 1) m)
+        Nat.rec (motive := fun _ => ℕ) m (fun _ a => permutationStep a) (i + 1))
       m :: successors.takeWhile (fun a => decide (a ≠ m))
     let maxima := (List.range' 1 p.length).filter (fun m =>
       (cycleEntries m).all (fun a => decide (a ≤ m)))
@@ -16,7 +16,7 @@ def wishpool_target_prop : Prop :=
     ({p : List ℕ | p.Perm (List.range' 1 n) ∧
       (¬ ∃ i j l : ℕ, i < j ∧ j < l ∧ l < n ∧
         containsTriple (p.getD i 0) (p.getD j 0) (p.getD l 0)) ∧
-      Function.iterate theta k p = p} : Set (List ℕ)).ncard
+      Nat.rec (motive := fun _ => List ℕ) p (fun _ q => theta q) k = p} : Set (List ℕ)).ncard
   let eventuallyConstant : (ℕ → ℕ → ℕ → Prop) → ℕ → Prop := fun containsTriple k =>
     ∃ threshold stabilizedCount : ℕ, ∀ n : ℕ, threshold ≤ n →
       fixedAvoiderCount containsTriple k n = stabilizedCount
