@@ -32,11 +32,11 @@
         "locator": "Section 5, page 19, Conjecture 5.7 and the accompanying table",
         "path": "README.md",
         "prior_credit": "Kassie Archer and Robert P. Laudone proposed the eventual constancy and the tabulated values. Theorems 5.1 and 5.5 in their paper establish the cases for the first and second iterates, respectively.",
-        "revision": "257734d8322087287d813badc68e35279a5b9d55",
-        "sha256": "6ef010ae685c8a6b0693784499926bb137cb78fcbad7dd4845d44f29486375c6"
+        "revision": "18b244aa126cfd50b6747b7c0911802ad82dd6ce",
+        "sha256": "95050838b9eb22e2a89118f2f67557ca4bffcc22dde49fd1920341fd101252ce"
       },
       "state": "preparing",
-      "target_digest": "28e65e42c0e80576a3cf8469daf06e08ed124aae8c339354ae92acff43689869"
+      "target_digest": "f8d19b5a5680318d57dc14eee2e3caefd6780bda6986e43089dca7341945e406"
     }
   }
 }
